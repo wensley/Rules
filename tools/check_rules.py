@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""校验 Shadowrocket 规则：重复、跨表冲突、无效写法。父域名覆盖仅警告（可能是有意例外）。"""
+"""校验 Shadowrocket 规则：重复、跨表冲突、无效写法、skip-proxy 与代理/拦截表冲突。父域名覆盖仅警告（可能是有意例外）。"""
 import ipaddress
 import pathlib
 import re
@@ -78,6 +78,25 @@ for needle in ("GEOIP,CN,DIRECT", "FINAL,DIRECT"):
         errors.append(f"Shadowrocket.conf 缺少 {needle}")
 if conf.index("GEOIP,CN,DIRECT") > conf.index("FINAL,DIRECT"):
     errors.append("GEOIP 应在 FINAL 之前")
+
+# skip-proxy 是系统代理层例外，流量可能在进入 [Rule] 前就被绕过；
+# 其中域名若同时在 proxy/reject 表，规则永远轮不到，属于真冲突（2026-12-19 guzzoni.apple.com 漏检教训）
+for line in conf.splitlines():
+    if line.strip().startswith("skip-proxy"):
+        for entry in line.split("=", 1)[1].split(","):
+            entry = entry.strip().lower()
+            if not entry or "/" in entry or entry in ("localhost", "*.local"):
+                continue
+            base = entry[2:] if entry.startswith("*.") else entry
+            for name in ("proxy.list", "reject.list"):
+                for i, row in parsed[name]:
+                    parts = [x.strip().lower() for x in row.split(",")]
+                    if len(parts) != 2 or parts[0] not in ("domain", "domain-suffix"):
+                        continue
+                    val = parts[1]
+                    if base == val or base.endswith("." + val) or val.endswith("." + base):
+                        errors.append(
+                            f"skip-proxy 的 {entry} 与 {name}:{i} {row} 冲突（skip-proxy 先绕过，规则不生效）")
 
 for w in warnings:
     print("WARN", w)
