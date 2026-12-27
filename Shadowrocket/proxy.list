@@ -190,6 +190,8 @@ DOMAIN-SUFFIX,community.cloudflare.steamstatic.com
 DOMAIN-SUFFIX,rlcdn.com
 DOMAIN-SUFFIX,sascdn.com
 DOMAIN-SUFFIX,imgur.com
+DOMAIN-SUFFIX,imgur.io
+DOMAIN-SUFFIX,imgurinc.com
 DOMAIN-SUFFIX,whichav.video
 DOMAIN-SUFFIX,byyum8.com
 DOMAIN-SUFFIX,mymypic.net
@@ -214,6 +216,8 @@ DOMAIN-SUFFIX,z-lib.sk
 DOMAIN-SUFFIX,1lib.sk
 DOMAIN-SUFFIX,z-lib.gl
 DOMAIN-SUFFIX,z-lib.gd
+DOMAIN-SUFFIX,z-library.im
+DOMAIN-SUFFIX,z-lib.fm
 DOMAIN-SUFFIX,go-to-library.sk
 DOMAIN-SUFFIX,library-access.sk
 DOMAIN-SUFFIX,xlog.app

@@ -110,7 +110,6 @@ DOMAIN-SUFFIX,flyertea.com
 DOMAIN-SUFFIX,95516.com
 DOMAIN-SUFFIX,chuxing.fpsd.unionpay.com
 DOMAIN-SUFFIX,jtweb.unionpay.com
-DOMAIN-SUFFIX,imgur.io
 DOMAIN-SUFFIX,yakangyl.com
 DOMAIN-SUFFIX,lz-cdn16.com
 DOMAIN-SUFFIX,lismorehs-my.sharepoint.com
@@ -175,4 +174,3 @@ IP-CIDR,100.64.0.0/10
 # 从 proxy.list 移入（2026-12-19 优化）
 DOMAIN-SUFFIX,autonavi.com
 DOMAIN-SUFFIX,stream-io-api.com
-DOMAIN-SUFFIX,imgurinc.com
