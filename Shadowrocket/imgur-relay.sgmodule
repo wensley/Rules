@@ -1,0 +1,10 @@
+#!name=Imgur 图片中转
+#!desc=i.imgur.com 图片经 imgur.zhcn.xyz 中转（Cloudflare 出口），绕开 Imgur 对机房 IP 的 429/403 拦截。需开启 HTTPS 解密并信任 CA 证书。
+#!author=wensley
+#!category=图片
+
+[URL Rewrite]
+^https://i\.imgur\.com/(.+) https://imgur.zhcn.xyz/$1 302
+
+[MITM]
+hostname = %APPEND% i.imgur.com
