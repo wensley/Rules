@@ -189,9 +189,6 @@ DOMAIN-SUFFIX,solji.kim
 DOMAIN-SUFFIX,community.cloudflare.steamstatic.com
 DOMAIN-SUFFIX,rlcdn.com
 DOMAIN-SUFFIX,sascdn.com
-DOMAIN-SUFFIX,imgur.com
-DOMAIN-SUFFIX,imgur.io
-DOMAIN-SUFFIX,imgurinc.com
 DOMAIN-SUFFIX,whichav.video
 DOMAIN-SUFFIX,byyum8.com
 DOMAIN-SUFFIX,mymypic.net
@@ -232,7 +229,6 @@ DOMAIN-SUFFIX,run.app
 DOMAIN-SUFFIX,prod-mediate-events.applovin.com
 DOMAIN-SUFFIX,sentry.io
 DOMAIN-SUFFIX,scorecardresearch.com
-DOMAIN-SUFFIX,ccgateway.net
 DOMAIN-SUFFIX,clean.gg
 DOMAIN-SUFFIX,mazegenerator.net
 DOMAIN-SUFFIX,streamguys1.com
