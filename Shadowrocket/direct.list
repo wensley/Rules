@@ -1,4 +1,5 @@
 # CUSTOM DIRECT RULE
+DOMAIN,ppui-static-wap.cdn.bcebos.com
 DOMAIN-SUFFIX,tailscale.net
 DOMAIN-SUFFIX,ts.net
 DOMAIN-SUFFIX,thetvdb.com
